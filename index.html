@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Analytics & Predictive AI | Mohammed El Baraka</title>
+    <meta name="description" content="Ensemble Machine Learning & NLP Platform for Student Mental Health Clinical Risk Assessment and Sentiment Intelligence.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-icon">🧠</div>
+                <div class="brand-text">
+                    <span class="brand-title">MentalHealth<strong>AI</strong></span>
+                    <span class="brand-subtitle">Predictive Analytics Platform</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <button class="nav-link active" onclick="switchTab('clinical')">🩺 Clinical Screener</button>
+                <button class="nav-link" onclick="switchTab('nlp')">🧠 NLP Sentiment</button>
+                <button class="nav-link" onclick="switchTab('analytics')">📊 Analytics Hub</button>
+                <button class="nav-link" onclick="switchTab('methodology')">⚙️ Methodology</button>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://github.com/mohammed-el-baraka/mental-health-analytics" target="_blank" class="github-btn">
+                    <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    <span>GitHub Repo</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Hero Header -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <div class="badge-pill">
+                    <span class="pulse-dot"></span> Multi-target Ensemble ML (11 Models) & NLP
+                </div>
+                <h1 class="hero-heading">AI-Driven Mental Health Risk & Emotional Intelligence</h1>
+                <p class="hero-subtext">
+                    An advanced predictive screening framework developed by <strong>Mohammed El Baraka</strong>. Seamlessly assessing academic stressors, clinical anxiety, and depressive vulnerability while performing real-time sentiment NLP.
+                </p>
+                <div class="hero-metrics-ribbon">
+                    <div class="ribbon-item">
+                        <span class="ribbon-val">91.2%</span>
+                        <span class="ribbon-lbl">Peak Accuracy</span>
+                    </div>
+                    <div class="ribbon-divider"></div>
+                    <div class="ribbon-item">
+                        <span class="ribbon-val">11</span>
+                        <span class="ribbon-lbl">Ensemble Classifiers</span>
+                    </div>
+                    <div class="ribbon-divider"></div>
+                    <div class="ribbon-item">
+                        <span class="ribbon-val">1,200+</span>
+                        <span class="ribbon-lbl">Student Cohort</span>
+                    </div>
+                    <div class="ribbon-divider"></div>
+                    <div class="ribbon-item">
+                        <span class="ribbon-val">Instant</span>
+                        <span class="ribbon-lbl">Real-time Inference</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: Clinical Screener -->
+        <section id="tab-clinical" class="tab-panel active">
+            <div class="panel-header">
+                <div>
+                    <h2>Clinical Risk Screening Portal</h2>
+                    <p>Enter academic parameters and GAD-7 / PHQ-9 psychological indicators for multi-target risk inference.</p>
+                </div>
+                <div class="persona-buttons">
+                    <span class="persona-label">⚡ Quick Presets:</span>
+                    <button class="btn-persona" onclick="applyPreset('balanced')">🌱 Balanced Student</button>
+                    <button class="btn-persona" onclick="applyPreset('stressed')">⚠️ Stressed Junior</button>
+                    <button class="btn-persona" onclick="applyPreset('overwhelmed')">🚨 At-Risk Finalist</button>
+                </div>
+            </div>
+
+            <div class="screener-layout">
+                <!-- Form Column -->
+                <div class="screener-form-card">
+                    <form id="clinicalAssessmentForm" onsubmit="handleAssessment(event)">
+                        <!-- Section 1: Demographics -->
+                        <div class="form-section-title">
+                            <span class="step-badge">1</span>
+                            <h3>Academic & Demographic Profile</h3>
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="form-group">
+                                <label for="inputAge">Age</label>
+                                <input type="number" id="inputAge" min="18" max="35" value="20" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputGender">Gender</label>
+                                <select id="inputGender">
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputDepartment">Department / Major</label>
+                                <select id="inputDepartment">
+                                    <option value="CS/IT Engineering">CS / IT Engineering</option>
+                                    <option value="EEE/ECE Engineering">EEE / ECE Engineering</option>
+                                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                    <option value="Civil Engineering">Civil Engineering</option>
+                                    <option value="Business/Entrepreneurship">Business & Management</option>
+                                    <option value="Biological Sciences">Biological Sciences</option>
+                                    <option value="Env/Life Sciences">Env & Life Sciences</option>
+                                    <option value="Other">Other Discipline</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-3" style="margin-top: 14px;">
+                            <div class="form-group">
+                                <label for="inputAcademicYear">Academic Level</label>
+                                <select id="inputAcademicYear">
+                                    <option value="First Year or Equivalent">1st Year / Freshman</option>
+                                    <option value="Second Year or Equivalent" selected>2nd Year / Sophomore</option>
+                                    <option value="Third Year or Equivalent">3rd Year / Junior</option>
+                                    <option value="Fourth Year or Equivalent">4th Year / Senior</option>
+                                    <option value="Other">Postgraduate / Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputCGPA">Current CGPA (0 - 20)</label>
+                                <input type="number" id="inputCGPA" min="0" max="20" step="0.1" value="14.5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inputScholarship">Scholarship / Waiver</label>
+                                <select id="inputScholarship">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Section 2: Likert Questions -->
+                        <div class="form-section-title">
+                            <span class="step-badge">2</span>
+                            <h3>Psychological & Symptomatic Survey</h3>
+                        </div>
+                        <p class="form-subtitle">Select the frequency experienced over the last semester:</p>
+
+                        <div class="likert-grid">
+                            <div class="likert-item" data-name="nervous_anxious">
+                                <label>1. Feeling nervous, anxious, or on edge from academic demands</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="easily_annoyed">
+                                <label>2. Easily annoyed or irritated due to course pressure</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="excessive_worry">
+                                <label>3. Excessive worry regarding exams and grades</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="fearful">
+                                <label>4. Feeling fearful as if something awful might occur</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="feeling_down">
+                                <label>5. Feeling down, depressed, or hopeless</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="sleep_issues">
+                                <label>6. Difficulty sleeping or irregular sleep schedules</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="fatigue">
+                                <label>7. Chronic fatigue or low energy during lectures/study</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="appetite_issues">
+                                <label>8. Appetite fluctuations or skipping meals</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+
+                            <div class="likert-item" data-name="self_doubt">
+                                <label>9. Persistent self-doubt or feeling like an imposter/failure</label>
+                                <div class="likert-pills">
+                                    <button type="button" class="pill active" data-val="0">Never</button>
+                                    <button type="button" class="pill" data-val="1">Rarely</button>
+                                    <button type="button" class="pill" data-val="2">Often</button>
+                                    <button type="button" class="pill" data-val="3">Always</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary-glow" style="width: 100%; margin-top: 24px;">
+                            <span>Run Multi-Target Clinical Screening</span>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Column -->
+                <div class="screener-results-card" id="resultsContainer">
+                    <div class="results-header">
+                        <h3>Diagnostic Risk Evaluation</h3>
+                        <span id="riskStatusBadge" class="status-badge badge-green">Low Risk Profile</span>
+                    </div>
+
+                    <!-- 3 Metric Cards -->
+                    <div class="metrics-triple-grid">
+                        <div class="res-card" id="cardAnxiety">
+                            <span class="res-label">Anxiety Risk</span>
+                            <div class="res-val" id="valAnxiety">None / Minimal</div>
+                            <div class="res-meter"><div class="meter-bar" id="barAnxiety" style="width: 15%;"></div></div>
+                        </div>
+                        <div class="res-card" id="cardStress">
+                            <span class="res-label">Academic Stress</span>
+                            <div class="res-val" id="valStress">Low Risk</div>
+                            <div class="res-meter"><div class="meter-bar" id="barStress" style="width: 20%;"></div></div>
+                        </div>
+                        <div class="res-card" id="cardDepression">
+                            <span class="res-label">Depression Vulnerability</span>
+                            <div class="res-val" id="valDepression">None / Minimal</div>
+                            <div class="res-meter"><div class="meter-bar" id="barDepression" style="width: 10%;"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Radar Chart & Visual Indicator -->
+                    <div class="chart-box">
+                        <h4 style="margin-bottom: 12px; font-size: 0.95rem; color: #475569;">Psychological Symptom Radar Map</h4>
+                        <div style="height: 240px; position: relative;">
+                            <canvas id="symptomRadarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Coping Recommendations -->
+                    <div class="recommendations-box">
+                        <h4>💡 Recommended Clinical Guidance</h4>
+                        <div id="recommendationsList">
+                            <div class="rec-item">
+                                <strong>Healthy Baseline Maintenance</strong>
+                                <p>Symptom indicators are within positive parameters. Continue healthy sleep schedules and study-life balance.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 18px; text-align: center;">
+                        <button class="btn-secondary" onclick="window.print()">🖨️ Export Screening Report</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: NLP Sentiment -->
+        <section id="tab-nlp" class="tab-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>NLP Mental Health Sentiment & Emotional Screener</h2>
+                    <p>Process unstructured personal reflections, social posts, or journal entries to detect psychiatric markers using TF-IDF token vectorization.</p>
+                </div>
+            </div>
+
+            <div class="nlp-layout">
+                <div class="nlp-input-card">
+                    <div class="sample-prompts">
+                        <span>💡 Quick Example Statements:</span>
+                        <button class="prompt-chip" onclick="setNlpSample(1)">Anxiety & Panic</button>
+                        <button class="prompt-chip" onclick="setNlpSample(2)">Depression & Apathy</button>
+                        <button class="prompt-chip" onclick="setNlpSample(3)">Healthy & Balanced</button>
+                    </div>
+
+                    <textarea id="nlpTextInput" rows="6" placeholder="Type or paste student statement, reflection, or essay here..."></textarea>
+                    
+                    <button class="btn-primary-glow" onclick="analyzeNLP()" style="width: 100%; margin-top: 14px;">
+                        <span>Execute NLP Sentiment Classification</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                <div class="nlp-results-card">
+                    <div class="nlp-top-result">
+                        <span class="badge badge-blue">Primary Classification</span>
+                        <h2 id="nlpPrimaryStatus" style="font-size: 2rem; color: #1E1B4B; margin: 8px 0;">Normal / Healthy</h2>
+                        <p id="nlpConfidence">Model Confidence: <strong>94.2%</strong></p>
+                    </div>
+
+                    <div class="chart-box" style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 12px; font-size: 0.95rem; color: #475569;">Multi-Class Probability Distribution</h4>
+                        <div style="height: 220px; position: relative;">
+                            <canvas id="nlpProbChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="token-chips-box">
+                        <span style="font-size: 0.8rem; font-weight: 600; color: #64748B;">Processed Token Keywords:</span>
+                        <div id="nlpTokenChips" class="token-container">
+                            <span class="token-chip">healthy</span>
+                            <span class="token-chip">balanced</span>
+                            <span class="token-chip">progress</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Analytics Hub -->
+        <section id="tab-analytics" class="tab-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Student Mental Health Analytics Hub</h2>
+                    <p>Empirical findings from comprehensive university student health surveys.</p>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🎓</span>
+                    <div class="stat-num">1,200+</div>
+                    <div class="stat-label">Students Surveyed</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🏛️</span>
+                    <div class="stat-num">8</div>
+                    <div class="stat-label">Academic Departments</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📈</span>
+                    <div class="stat-num">34.8%</div>
+                    <div class="stat-label">High Stress Prevalence</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🎯</span>
+                    <div class="stat-num">91.2%</div>
+                    <div class="stat-label">Ensemble Accuracy</div>
+                </div>
+            </div>
+
+            <div class="charts-double-grid">
+                <div class="chart-card">
+                    <h3>Academic Stress by Department</h3>
+                    <div style="height: 280px; position: relative;">
+                        <canvas id="deptStressChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>CGPA Correlation with Sleep Disruption</h3>
+                    <div style="height: 280px; position: relative;">
+                        <canvas id="cgpaSleepChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Methodology -->
+        <section id="tab-methodology" class="tab-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Machine Learning Architecture & Research Methodology</h2>
+                    <p>Technical implementation details, ensemble voting classifiers, and clinical screening ethics.</p>
+                </div>
+            </div>
+
+            <div class="methodology-card">
+                <h3>🏛️ Voting Classifier Ensemble Architecture</h3>
+                <p>
+                    The predictive engine aggregates predictions across 11 diverse machine learning algorithms using soft and hard voting to balance variance and bias:
+                </p>
+                <div class="model-tags-grid">
+                    <div class="model-tag"><strong>Random Forest</strong> (100 Trees)</div>
+                    <div class="model-tag"><strong>LightGBM</strong> (Gradient Boosted)</div>
+                    <div class="model-tag"><strong>Gradient Boosting</strong> (Scikit-Learn)</div>
+                    <div class="model-tag"><strong>AdaBoost Classifier</strong></div>
+                    <div class="model-tag"><strong>Support Vector Classifier</strong> (RBF)</div>
+                    <div class="model-tag"><strong>Logistic Regression</strong> (L2 Regularized)</div>
+                    <div class="model-tag"><strong>Gaussian Naive Bayes</strong></div>
+                    <div class="model-tag"><strong>K-Nearest Neighbors</strong> (KNN)</div>
+                    <div class="model-tag"><strong>Linear Discriminant Analysis</strong> (LDA)</div>
+                    <div class="model-tag"><strong>Quadratic Discriminant Analysis</strong> (QDA)</div>
+                    <div class="model-tag"><strong>Decision Tree</strong> (Pruned ccp_alpha)</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h3>⚖️ Class Balancing with RandomOverSampler</h3>
+                <p>
+                    Clinical datasets often exhibit skew towards mild/moderate categories. To prevent under-detection of severe cases, we apply <code>imblearn.over_sampling.RandomOverSampler</code> to synthesize balanced representation across all 4 severity strata.
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="disclaimer-callout">
+                    <h4>⚠️ Ethical & Clinical Research Disclaimer</h4>
+                    <p>
+                        This platform is designed strictly for academic research, screening demonstration, and decision support. <strong>It does not provide medical diagnoses or psychiatric treatment plans.</strong> If you or someone you know is in crisis, please seek immediate assistance from university psychological services or certified crisis lines (US: <code>988</code>, Crisis Text Line: <code>741741</code>).
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <p>© 2025 <strong>Mohammed El Baraka</strong>. Open-source Mental Health Analytics Platform.</p>
+                <p style="font-size: 0.8rem; color: #94A3B8;">Built with Python, Scikit-Learn, LightGBM, Streamlit, and Modern Web Standards.</p>
+            </div>
+            <div>
+                <a href="https://github.com/mohammed-el-baraka/mental-health-analytics" target="_blank" class="footer-link">GitHub Repository</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
